@@ -11,7 +11,6 @@ app.use(express.json());
 // Swagger UI route
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-
 // ─── Routes ─────────────────────────────────────────────
 const memberRoutes = require("./routes/memberRoute.js");
 const userRoutes = require("./routes/userRoute.js");
@@ -28,7 +27,6 @@ app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
 });
 
-
 // ─── Global Error Handler ───────────────────────────────
 app.use((err, req, res, next) => {
   console.error(err.stack);
@@ -37,7 +35,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-
 // ─── Start Server ───────────────────────────────────────
 const PORT = process.env.PORT || 3000;
 
@@ -45,5 +42,9 @@ app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Swagger Docs: http://localhost:${PORT}/api-docs`);
 });
+
+// setInterval(() => {
+//   console.log("server alive");
+// }, 5000);
 
 module.exports = app;

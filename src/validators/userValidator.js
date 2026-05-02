@@ -13,7 +13,7 @@ const createUserSchema = Joi.object({
     "string.min": "Password must be at least 8 characters long",
     "any.required": "Password is required",
   }),
-  role: Joi.string().valid("High Board", "Committee Head").optional(),
+  role: Joi.string().valid("ADMIN", "MEMBER").optional(),
 });
 
 // For updates, all fields are optional but at least one must be provided
@@ -21,10 +21,12 @@ const updateUserSchema = Joi.object({
   name: Joi.string().min(3).max(50).optional(),
   email: Joi.string().email().trim().lowercase().optional(),
   password: Joi.string().min(8).optional(),
-  role: Joi.string().valid("High Board", "Committee Head").optional(),
-}).min(1).messages({
-  "object.min": "At least one field must be provided to update",
-});
+  role: Joi.string().valid("ADMIN", "MEMBER").optional(),
+})
+  .min(1)
+  .messages({
+    "object.min": "At least one field must be provided to update",
+  });
 
 module.exports = {
   createUserSchema,

@@ -1,6 +1,5 @@
 const prisma = require("../config/DB");
 
-
 // CREATE Committee
 async function createCommittee(req, res) {
   try {
@@ -19,13 +18,12 @@ async function createCommittee(req, res) {
   }
 }
 
-
 // GET ALL Committees
 async function getAllCommittees(req, res) {
   try {
     const committees = await prisma.committee.findMany({
       include: {
-        members: true, 
+        members: true,
       },
     });
 
@@ -34,7 +32,6 @@ async function getAllCommittees(req, res) {
     res.status(500).json({ error: err.message });
   }
 }
-
 
 // GET Committee BY ID
 async function getCommitteeById(req, res) {
@@ -58,7 +55,6 @@ async function getCommitteeById(req, res) {
   }
 }
 
-
 // UPDATE Committee
 async function updateCommittee(req, res) {
   try {
@@ -79,7 +75,6 @@ async function updateCommittee(req, res) {
   }
 }
 
-
 // DELETE Committee
 async function deleteCommittee(req, res) {
   try {
@@ -94,7 +89,6 @@ async function deleteCommittee(req, res) {
     res.status(500).json({ error: err.message });
   }
 }
-
 
 // EXPORT
 module.exports = {
