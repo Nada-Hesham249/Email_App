@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+//we will work on prisma version 7 so we donot need to pass the url here 
+datasource db {
+  provider = "postgresql"
+  //url      = env("DATABASE_URL")
+}
+
+//this is just initial user model to can make the core auth to it 
+
+enum Role {
+  MEMBER
+  COMMITTEE_HEAD
+  HIGH_BOARD
+}
+
+
+model User {
+  id        String      @id @default(uuid())
+  email     String   @unique
+  password  String
+  role       Role   @default(MEMBER)//this will be used for RBAC
+  createdAt DateTime @default(now())
+}
