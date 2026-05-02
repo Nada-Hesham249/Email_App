@@ -15,7 +15,7 @@ const options = {
     ],
   },
 
-  apis: ["./routes/*.js"], // where your endpoints are
+  apis: ["./src/routes/**/*.js"], // FIXED
 };
 
 const swaggerSpec = swaggerJSDoc(options);
