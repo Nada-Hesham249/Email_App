@@ -1,0 +1,76 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(MEMBER)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Committee {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+
+  members     Member[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Member {
+  id          String    @id @default(cuid())
+  fullName    String
+  email       String    @unique
+  phone       String?
+  status      Status    @default(ACTIVE)
+
+  committeeId String
+  committee   Committee @relation(fields: [committeeId], references: [id])
+
+  emails      EmailLog[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EmailLog {
+  id         String   @id @default(cuid())
+  subject    String
+  body       String
+  status     EmailStatus @default(SENT)
+  sentAt     DateTime @default(now())
+
+  memberId   String
+  member     Member   @relation(fields: [memberId], references: [id])
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+}
