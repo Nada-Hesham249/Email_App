@@ -3,7 +3,7 @@ const router = express.Router();
 
 const userController = require("../controllers/userController.js");
 
-const validate = require("../middleware/validate.js");
+const validate = require("../middlewares/validate.js");
 const {
   createUserSchema,
   updateUserSchema,

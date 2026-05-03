@@ -21,7 +21,7 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // ─── Routes ─────────────────────────────────────────────
 const memberRoutes = require("./routes/memberRoute.js");
 const userRoutes = require("./routes/userRoute.js");
-const emailLogRoutes = require("./routes/emaillogRoute.js");
+const emailLogRoutes = require("./routes/emailLogRoute.js");
 const committeeRoutes = require("./routes/committeeRoute.js");
 
 app.use("/api", memberRoutes);
