@@ -1,6 +1,5 @@
 const prisma = require("../config/DB");
 
-
 // CREATE Email Log (when sending email)
 async function createEmailLog(req, res) {
   try {
@@ -11,7 +10,7 @@ async function createEmailLog(req, res) {
         memberId,
         subject,
         body,
-        status, 
+        status,
       },
     });
 
@@ -21,13 +20,12 @@ async function createEmailLog(req, res) {
   }
 }
 
-
 // GET ALL Email Logs
 async function getAllEmailLogs(req, res) {
   try {
     const logs = await prisma.emailLog.findMany({
       include: {
-        member: true, 
+        member: true,
       },
       orderBy: {
         sentAt: "desc",
@@ -39,7 +37,6 @@ async function getAllEmailLogs(req, res) {
     res.status(500).json({ error: err.message });
   }
 }
-
 
 // GET Email Log BY ID
 async function getEmailLogById(req, res) {
@@ -63,7 +60,6 @@ async function getEmailLogById(req, res) {
   }
 }
 
-
 // DELETE Email Log
 async function deleteEmailLog(req, res) {
   try {
@@ -78,7 +74,6 @@ async function deleteEmailLog(req, res) {
     res.status(500).json({ error: err.message });
   }
 }
-
 
 // EXPORT
 module.exports = {

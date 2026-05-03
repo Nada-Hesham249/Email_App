@@ -1,6 +1,6 @@
 const prisma = require("../config/DB");
 
-// Create user 
+// Create user
 const createMember = async (data) => {
   return prisma.member.create({ data });
 };

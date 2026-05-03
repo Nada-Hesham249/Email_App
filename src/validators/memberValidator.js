@@ -19,10 +19,9 @@ const createMemberSchema = Joi.object({
   committeeId: Joi.string().required().messages({
     "any.required": "Committee ID is required",
   }),
-  role: Joi.string().valid("High Board", "Committee Head", "Member").optional(),
+  status: Joi.string().valid("ACTIVE", "INACTIVE").optional(),
+  userId: Joi.string().optional(),
 });
-
-
 
 // For updates, all fields are optional but at least one must be provided
 const updateMemberSchema = Joi.object({
@@ -32,10 +31,13 @@ const updateMemberSchema = Joi.object({
     .pattern(/^\+?[0-9]{7,15}$/)
     .optional(),
   committeeId: Joi.string().optional(),
-  role: Joi.string().valid("High Board", "Committee Head", "Member").optional(),
-}).min(1).messages({
-  "object.min": "At least one field must be provided to update",
-});
+  status: Joi.string().valid("ACTIVE", "INACTIVE").optional(),
+  userId: Joi.string().optional(),
+})
+  .min(1)
+  .messages({
+    "object.min": "At least one field must be provided to update",
+  });
 
 module.exports = {
   createMemberSchema,
