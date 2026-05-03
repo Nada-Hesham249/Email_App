@@ -14,6 +14,9 @@ const {
   deleteEmailLog,
 } = require("../controllers/emailLogController");
 
+const authMiddleware = require("../middlewares/auth.middleware");
+const authorizeRoles = require("../middlewares/rbac.middleware");
+
 /**
  * @swagger
  * /api/emaillog:
@@ -46,6 +49,8 @@ const {
  */
 router.post(
   "/emaillog",
+  authMiddleware,
+  authorizeRoles("High Board", "Committee Head"),
   validate(createEmailLogSchema),
   createEmailLog
 );
@@ -103,6 +108,10 @@ router.get("/emaillog/:id", getEmailLogById);
  *       404:
  *         description: Email log not found
  */
-router.delete("/emaillog/:id", deleteEmailLog);
+router.delete(
+   "/emaillog/:id",
+   authMiddleware,
+   authorizeRoles("High Board"),
+   deleteEmailLog);
 
 module.exports = router;
