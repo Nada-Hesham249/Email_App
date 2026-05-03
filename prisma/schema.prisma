@@ -4,6 +4,82 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(MEMBER)
+
+  member    Member?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Committee {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+
+  members     Member[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Member {
+  id          String    @id @default(cuid())
+  name        String
+  email       String    @unique
+  phone       String?
+  status      Status    @default(ACTIVE)
+
+  committeeId String
+  committee   Committee @relation(fields: [committeeId], references: [id], onDelete: Cascade)
+
+  userId      String? @unique
+  user        User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  emails      EmailLog[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EmailLog {
+  id         String      @id @default(cuid())
+  subject    String
+  body       String
+  status     EmailStatus @default(SENT)
+  sentAt     DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  memberId   String
+  member     Member      @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
