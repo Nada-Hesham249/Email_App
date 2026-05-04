@@ -7,6 +7,10 @@ const {
   updateCommitteeSchema,
 } = require("../validators/committeeValidator");
 
+const authMiddleware = require("../middlewares/auth.middleware");
+const authorizeRoles = require("../middlewares/rbac.middleware");
+
+
 const {
   createCommittee,
   getAllCommittees,
@@ -43,6 +47,8 @@ const {
 
 router.post(
   "/committee",
+  authMiddleware,
+  authorizeRoles("High Board"),
   validate(createCommitteeSchema),
   createCommittee
 );
@@ -111,6 +117,8 @@ router.get("/committee/:id", getCommitteeById);
 
 router.put(
   "/committee/:id",
+  authMiddleware,
+  authorizeRoles("High Board"),
   validate(updateCommitteeSchema),
   updateCommittee
 );
@@ -132,6 +140,11 @@ router.put(
  *         description: Committee deleted successfully
  */
 
-router.delete("/committee/:id", deleteCommittee);
+router.delete(
+  "/committee/:id",
+  authMiddleware,
+  authorizeRoles("High Board"),
+  deleteCommittee
+);
 
 module.exports = router;
