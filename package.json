@@ -1,11 +1,11 @@
 {
-  "name": "email_app",
+  "name": "email-app-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "Backend Email App - Email Service Module",
+  "main": "src/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
   },
   "repository": {
     "type": "git",
@@ -19,27 +19,15 @@
   },
   "homepage": "https://github.com/STP26-Software/Email_App#readme",
   "dependencies": {
-    "@prisma/client": "^7.8.0",
+    "@prisma/client": "^6.19.3",
     "bcrypt": "^6.0.0",
+    "bullmq": "^5.76.5",
+    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "ioredis": "^5.10.1",
     "joi": "^18.1.2",
     "jsonwebtoken": "^9.0.3",
-    "prisma": "^7.8.0"
-  "name": "email-app-backend",
-  "version": "1.0.0",
-  "description": "Backend Email App - Email Service Module",
-  "main": "src/index.js",
-  "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
-  },
-  "dependencies": {
-    "@prisma/client": "^6.19.3",
-    "cors": "^2.8.6",
-    "dotenv": "^16.4.7",
-    "express": "^5.2.1",
-    "joi": "^18.1.2",
     "nodemailer": "^8.0.7",
     "prisma": "^6.19.3",
     "swagger-jsdoc": "^6.2.8",

@@ -1,7 +1,7 @@
 const express = require('express');
 const { login } = require('../controllers/auth.controller');
 const validate = require('../middlewares/validate.middleware');
-const { loginSchema } = require('../validations/auth.validation');
+const { loginSchema } = require('../validators/auth.validation');
 
 const router = express.Router();
 

@@ -5,7 +5,7 @@ const memberController = require("../controllers/memberController.js");
 const authMiddleware = require("../middlewares/auth.middleware");
 const authorizeRoles = require("../middlewares/rbac.middleware");
 
-const validate = require("../middleware/validate.js");
+const validate = require("../middlewares/validate.js");
 const { createMemberSchema, updateMemberSchema } = require("../validators/memberValidator.js");
 
 router.post(
