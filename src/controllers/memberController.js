@@ -59,10 +59,39 @@ const deleteMember = async (req, res, next) => {
   }
 };
 
+const bulkImport = async (req, res, next) => {
+  try {
+    // Validate file exists
+    if (!req.file) {
+      return res.status(400).json({ message: "No CSV file provided" });
+    }
+
+    // Get committeeId from request body
+    const { committeeId } = req.body;
+    if (!committeeId) {
+      return res.status(400).json({ message: "committeeId is required" });
+    }
+
+    // Import members from CSV buffer
+    const result = await memberService.importMembersFromCSV(
+      req.file.buffer,
+      committeeId
+    );
+
+    res.status(200).json({
+      message: "Bulk import completed",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createMember,
   getAllMembers,
   getMemberById,
   updateMember,
   deleteMember,
+  bulkImport,
 };
